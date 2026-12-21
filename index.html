@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Std VI Mathematics Quiz — Inbuilt Question Bank & Infinite Practice</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 20px 14px 48px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .brand h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+
+  .brand p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .btn-danger:hover {
+    background: #fecaca;
+  }
+
+  .controls-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  select, input[type="text"], input[type="number"] {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--primary);
+  }
+
+  .stats-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .pill.score-pill {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .topic-badge {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .timer-badge {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 10%;
+    transition: width 0.3s ease;
+  }
+
+  .question-text {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 580px) {
+    .options-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .option-btn {
+    text-align: left;
+    justify-content: flex-start;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .explanation-box {
+    display: none;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.94rem;
+  }
+
+  .explanation-box.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .explanation-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0f172a;
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .results-screen {
+    display: none;
+    text-align: center;
+  }
+
+  .results-screen.show {
+    display: block;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .score-circle .big-score {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .score-circle .out-of {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .result-remark {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .result-sub {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+
+  .review-list {
+    text-align: left;
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+
+  .review-list h3 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+
+  .review-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    background: #fcfdff;
+    font-size: 0.9rem;
+  }
+
+  .review-item.is-correct {
+    border-left: 4px solid var(--success);
+  }
+
+  .review-item.is-wrong {
+    border-left: 4px solid var(--danger);
+  }
+
+  .studio-panel {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .studio-panel.show {
+    display: block;
+  }
+
+  .studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .studio-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .custom-q-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .custom-q-list {
+    margin-top: 12px;
+    max-height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .custom-q-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <h1>📐 Std VI Mathematics Quiz</h1>
+      <p>10-Mark Rounds • Inbuilt Shuffled Bank + Unlimited Dynamic Questions</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" id="toggleStudioBtn" onclick="toggleStudio()">⚙️ Customize & Edit Bank</button>
+    </div>
+  </header>
+
+  <!-- INLINE CUSTOMIZATION STUDIO -->
+  <section class="studio-panel" id="studioPanel">
+    <div class="studio-header">
+      <h3>🛠️ Inline Settings & Inbuilt Question Bank</h3>
+      <button class="btn-outline" style="padding: 5px 10px; font-size: 0.82rem;" onclick="toggleStudio()">Close</button>
+    </div>
+
+    <div class="studio-grid">
+      <div class="field-group">
+        <label for="questionSourceSelect">Question Source Mode</label>
+        <select id="questionSourceSelect" onchange="updateSettings()">
+          <option value="HYBRID" selected>Hybrid (Inbuilt Bank + Dynamic Math)</option>
+          <option value="INBUILT_ONLY">Inbuilt Question Bank Only (Shuffled)</option>
+          <option value="DYNAMIC_ONLY">Dynamic Number Generator Only</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="timerSelect">Per-Question Timer</label>
+        <select id="timerSelect" onchange="updateSettings()">
+          <option value="0" selected>No Timer (Relaxed Practice)</option>
+          <option value="30">30 Seconds per Question</option>
+          <option value="45">45 Seconds per Question</option>
+          <option value="60">60 Seconds per Question</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="custom-q-form">
+      <h4 style="font-size: 0.95rem; margin-bottom: 10px;">➕ Add New Question to Inbuilt Bank</h4>
+      <div class="studio-grid">
+        <div class="field-group">
+          <label>Topic / Chapter</label>
+          <select id="cqTopic">
+            <option value="Numbers">Knowing & Whole Numbers</option>
+            <option value="Factors">Playing with Numbers (HCF/LCM)</option>
+            <option value="Fractions">Fractions & Decimals</option>
+            <option value="Integers">Integers</option>
+            <option value="Algebra">Basic Algebra</option>
+            <option value="Ratio">Ratio & Unitary Method</option>
+            <option value="Mensuration">Mensuration</option>
+            <option value="Geometry">Basic Geometry</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Correct Answer</label>
+          <input type="text" id="cqCorrect" placeholder="e.g., 2" />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label>Question Prompt</label>
+          <input type="text" id="cqPrompt" placeholder="e.g., What is the smallest prime number?" />
+        </div>
+        <div class="field-group">
+          <label>Wrong Option 1</label>
+          <input type="text" id="cqWrong1" placeholder="e.g., 1" />
+        </div>
+        <div class="field-group">
+          <label>Wrong Option 2</label>
+          <input type="text" id="cqWrong2" placeholder="e.g., 0" />
+        </div>
+        <div class="field-group">
+          <label>Wrong Option 3</label>
+          <input type="text" id="cqWrong3" placeholder="e.g., 3" />
+        </div>
+        <div class="field-group">
+          <label>Explanation (Optional)</label>
+          <input type="text" id="cqExplanation" placeholder="e.g., 2 is the smallest prime number." />
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 10px;">
+        <button class="btn-primary" onclick="addCustomQuestion()">Add to Question Bank</button>
+      </div>
+
+      <h4 style="font-size: 0.9rem; margin-top: 16px;">📚 Active Inbuilt Questions (<span id="bankCountLabel">0</span>)</h4>
+      <div class="custom-q-list" id="customQList"></div>
+    </div>
+  </section>
+
+  <!-- TOPIC & SCORE BAR -->
+  <div class="controls-bar">
+    <div class="control-group">
+      <label for="topicFilter" style="font-size: 0.85rem; font-weight: 700;">Topic:</label>
+      <select id="topicFilter" onchange="startNewRound()">
+        <option value="ALL">All Std VI Topics (Mixed)</option>
+        <option value="Numbers">Knowing & Whole Numbers</option>
+        <option value="Factors">Playing with Numbers (HCF / LCM)</option>
+        <option value="Fractions">Fractions & Decimals</option>
+        <option value="Integers">Integers</option>
+        <option value="Algebra">Basic Algebra</option>
+        <option value="Ratio">Ratio & Unitary Method</option>
+        <option value="Mensuration">Mensuration (Area & Perimeter)</option>
+        <option value="Geometry">Basic Geometry</option>
+      </select>
+    </div>
+
+    <div class="stats-pills">
+      <span class="pill" id="roundCounterPill">Round #1</span>
+      <span class="pill score-pill" id="liveScorePill">Score: 0 / 10</span>
+    </div>
+  </div>
+
+  <!-- ACTIVE QUIZ CARD -->
+  <main class="card" id="quizCard">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="questionNumberLabel">Question 1 of 10 (1 Mark)</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="timer-badge" id="timerBadge" style="display:none;">⏱️ 30s</span>
+          <span class="topic-badge" id="topicBadge">Topic</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="question-text" id="questionText">Loading question...</div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="explanation-box" id="explanationBox">
+      <strong id="feedbackHeading">Explanation</strong>
+      <span id="explanationText"></span>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="btn-outline" onclick="startNewRound()" title="Shuffle and start a new 10-question round">
+        🔀 Shuffle New Set
+      </button>
+      <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+        Next Question →
+      </button>
+    </div>
+  </main>
+
+  <!-- END-OF-ROUND SUMMARY CARD -->
+  <section class="card results-screen" id="resultsCard">
+    <div class="score-circle">
+      <span class="big-score" id="finalScoreNum">0</span>
+      <span class="out-of">out of 10</span>
+    </div>
+    <h2 class="result-remark" id="resultRemark">Great Effort!</h2>
+    <p class="result-sub" id="resultSub">You completed Round #1.</p>
+
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <button class="btn-primary" style="padding: 12px 22px; font-size: 1rem;" onclick="startNewRound()">
+        🔁 Retry Unlimited Times (New Shuffled Set)
+      </button>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+  </section>
+</div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. INLINE CONFIGURATION
+ * ============================================================================
+ */
+const QUIZ_CONFIG = {
+  questionsPerRound: 10,
+  marksPerQuestion: 1,
+  sourceMode: "HYBRID", // "HYBRID" | "INBUILT_ONLY" | "DYNAMIC_ONLY"
+  secondsPerQuestion: 0
+};
+
+/**
+ * ============================================================================
+ * 2. INBUILT STD VI (CLASS 6) QUESTION BANK (40 Curated Questions)
+ *    You can add, edit, or delete any question directly in this array!
+ * ============================================================================
+ */
+const INBUILT_QUESTIONS_BANK = [
+  // --- Knowing & Whole Numbers ---
+  {
+    topic: "Numbers",
+    topicLabel: "Knowing & Whole Numbers",
+    question: "How many thousands make a lakh?",
+    correct: "100",
+    wrongs: ["10", "1,000", "10,000"],
+    explanation: "1 Lakh = 1,00,000 = 100 × 1,000. So 100 thousands make a lakh."
+  },
+  {
+    topic: "Numbers",
+    topicLabel: "Knowing & Whole Numbers",
+    question: "What is the Roman numeral for 94?",
+    correct: "XCIV",
+    wrongs: ["LXXXXIV", "CXIV", "XCVI"],
+    explanation: "90 is written as XC (100 − 10) and 4 is IV, giving XCIV."
+  },
+  {
+    topic: "Numbers",
+    topicLabel: "Knowing & Whole Numbers",
+    question: "Which is the smallest whole number?",
+    correct: "0",
+    wrongs: ["1", "-1", "10"],
+    explanation: "Whole numbers start from 0 (0, 1, 2, 3, ...), so 0 is the smallest whole number."
+  },
+  {
+    topic: "Numbers",
+    topicLabel: "Knowing & Whole Numbers",
+    question: "Find the difference between the largest 4-digit number and the smallest 5-digit number.",
+    correct: "1",
+    wrongs: ["9", "10", "100"],
+    explanation: "Smallest 5-digit number is 10,000 and largest 4-digit number is 9,999. 10,000 − 9,999 = 1."
+  },
+  {
+    topic: "Numbers",
+    topicLabel: "Knowing & Whole Numbers",
+    question: "What is the value of 48 × 99 + 48 × 1?",
+    correct: "4,800",
+    wrongs: ["480", "4,752", "4,899"],
+    explanation: "Using the distributive property: 48 × (99 + 1) = 48 × 100 = 4,800."
+  },
+
+  // --- Playing with Numbers (Factors, Multiples, HCF, LCM) ---
+  {
+    topic: "Factors",
+    topicLabel: "Playing with Numbers (HCF / LCM)",
+    question: "Which of the following is the only even prime number?",
+    correct: "2",
+    wrongs: ["0", "4", "6"],
+    explanation: "2 has only two factors (1 and 2) and is even. All other even numbers are divisible by 2."
+  },
+  {
+    topic: "Factors",
+    topicLabel: "Playing with Numbers (HCF / LCM)",
+    question: "What is the HCF of two co-prime numbers?",
+    correct: "1",
+    wrongs: ["0", "2", "Their product"],
+    explanation: "Co-prime numbers share no common factor other than 1, so their HCF is always 1."
+  },
+  {
+    topic: "Factors",
+    topicLabel: "Playing with Numbers (HCF / LCM)",
+    question: "Find the LCM of 12, 15, and 20.",
+    correct: "60",
+    wrongs: ["30", "120", "180"],
+    explanation: "60 is the smallest number divisible by 12, 15, and 20."
+  },
+  {
+    topic: "Factors",
+    topicLabel: "Playing with Numbers (HCF / LCM)",
+    question: "A number is divisible by 6 if it is divisible by both:",
+    correct: "2 and 3",
+    wrongs: ["2 and 4", "3 and 4", "1 and 6"],
+    explanation: "Since 2 and 3 are co-prime factors of 6, divisibility by both 2 and 3 guarantees divisibility by 6."
+  },
+  {
+    topic: "Factors",
+    topicLabel: "Playing with Numbers (HCF / LCM)",
+    question: "What is the prime factorization of 36?",
+    correct: "2 × 2 × 3 × 3",
+    wrongs: ["4 × 9", "2 × 3 × 6", "2 × 2 × 2 × 3"],
+    explanation: "36 = 4 × 9 = (2 × 2) × (3 × 3)."
+  },
+
+  // --- Fractions & Decimals ---
+  {
+    topic: "Fractions",
+    topicLabel: "Fractions & Decimals",
+    question: "Reduce the fraction 48/60 to its simplest form.",
+    correct: "4/5",
+    wrongs: ["6/5", "8/10", "3/4"],
+    explanation: "Divide both numerator and denominator by their HCF (12): 48÷12 = 4, 60÷12 = 5."
+  },
+  {
+    topic: "Fractions",
+    topicLabel: "Fractions & Decimals",
+    question: "Which of the following fractions is equivalent to 3/7?",
+    correct: "12/28",
+    wrongs: ["9/14", "6/21", "15/30"],
+    explanation: "Multiplying numerator and denominator of 3/7 by 4 gives 12/28."
+  },
+  {
+    topic: "Fractions",
+    topicLabel: "Fractions & Decimals",
+    question: "Write 7/100 as a decimal.",
+    correct: "0.07",
+    wrongs: ["0.7", "7.00", "0.007"],
+    explanation: "7 hundredths means two decimal places after the decimal point: 0.07."
+  },
+  {
+    topic: "Fractions",
+    topicLabel: "Fractions & Decimals",
+    question: "What is 2.5 + 0.75 − 1.25?",
+    correct: "2.0",
+    wrongs: ["1.5", "2.5", "3.0"],
+    explanation: "2.50 + 0.75 = 3.25; 3.25 − 1.25 = 2.00."
+  },
+  {
+    topic: "Fractions",
+    topicLabel: "Fractions & Decimals",
+    question: "Convert the mixed fraction 3 2/5 into an improper fraction.",
+    correct: "17/5",
+    wrongs: ["11/5", "15/5", "13/5"],
+    explanation: "(3 × 5 + 2) / 5 = (15 + 2) / 5 = 17/5."
+  },
+
+  // --- Integers ---
+  {
+    topic: "Integers",
+    topicLabel: "Integers",
+    question: "Which integer is greater: −15 or −8?",
+    correct: "−8",
+    wrongs: ["−15", "Both are equal", "Cannot be compared"],
+    explanation: "On a number line, −8 lies to the right of −15, so −8 is greater."
+  },
+  {
+    topic: "Integers",
+    topicLabel: "Integers",
+    question: "What is the additive inverse of −27?",
+    correct: "27",
+    wrongs: ["−27", "0", "1/27"],
+    explanation: "The additive inverse of a number is what you add to get 0: −27 + 27 = 0."
+  },
+  {
+    topic: "Integers",
+    topicLabel: "Integers",
+    question: "Evaluate: (−12) + (−8) + 25",
+    correct: "5",
+    wrongs: ["−5", "45", "−45"],
+    explanation: "(−12) + (−8) = −20. Then −20 + 25 = 5."
+  },
+  {
+    topic: "Integers",
+    topicLabel: "Integers",
+    question: "Subtract −10 from −4.",
+    correct: "6",
+    wrongs: ["−14", "−6", "14"],
+    explanation: "−4 − (−10) = −4 + 10 = 6."
+  },
+  {
+    topic: "Integers",
+    topicLabel: "Integers",
+    question: "How many integers lie between −4 and 3?",
+    correct: "6",
+    wrongs: ["7", "5", "8"],
+    explanation: "The integers strictly between −4 and 3 are −3, −2, −1, 0, 1, and 2 (6 integers)."
+  },
+
+  // --- Basic Algebra ---
+  {
+    topic: "Algebra",
+    topicLabel: "Basic Algebra",
+    question: "If x = 4, what is the value of 3x + 7?",
+    correct: "19",
+    wrongs: ["14", "31", "12"],
+    explanation: "Substitute x = 4: 3(4) + 7 = 12 + 7 = 19."
+  },
+  {
+    topic: "Algebra",
+    topicLabel: "Basic Algebra",
+    question: "Solve for m: m − 9 = 14",
+    correct: "23",
+    wrongs: ["5", "−5", "126"],
+    explanation: "Add 9 to both sides: m = 14 + 9 = 23."
+  },
+  {
+    topic: "Algebra",
+    topicLabel: "Basic Algebra",
+    question: "Write an algebraic expression for: '5 subtracted from twice a number y'.",
+    correct: "2y − 5",
+    wrongs: ["5 − 2y", "2(y − 5)", "y² − 5"],
+    explanation: "Twice a number y is 2y, and 5 subtracted from it is 2y − 5."
+  },
+  {
+    topic: "Algebra",
+    topicLabel: "Basic Algebra",
+    question: "If the side of an equilateral triangle is 's', what is its perimeter?",
+    correct: "3s",
+    wrongs: ["s + 3", "s³", "4s"],
+    explanation: "An equilateral triangle has 3 equal sides of length s: s + s + s = 3s."
+  },
+  {
+    topic: "Algebra",
+    topicLabel: "Basic Algebra",
+    question: "Solve: 5p = 45",
+    correct: "p = 9",
+    wrongs: ["p = 40", "p = 50", "p = 225"],
+    explanation: "Divide both sides by 5: p = 45 ÷ 5 = 9."
+  },
+
+  // --- Ratio & Unitary Method ---
+  {
+    topic: "Ratio",
+    topicLabel: "Ratio & Unitary Method",
+    question: "Find the ratio of 40 minutes to 2 hours.",
+    correct: "1 : 3",
+    wrongs: ["20 : 1", "2 : 1", "4 : 2"],
+    explanation: "Convert 2 hours to minutes: 2 × 60 = 120 mins. Ratio = 40 : 120 = 1 : 3."
+  },
+  {
+    topic: "Ratio",
+    topicLabel: "Ratio & Unitary Method",
+    question: "Are the ratios 15 : 20 and 3 : 4 in proportion?",
+    correct: "Yes, they are equal",
+    wrongs: ["No, 15:20 is larger", "No, 3:4 is larger", "Cannot be determined"],
+    explanation: "Dividing 15 : 20 by 5 gives 3 : 4, so both ratios are equivalent."
+  },
+  {
+    topic: "Ratio",
+    topicLabel: "Ratio & Unitary Method",
+    question: "If 6 pens cost ₹90, how much will 10 pens cost?",
+    correct: "₹150",
+    wrongs: ["₹120", "₹96", "₹180"],
+    explanation: "Cost of 1 pen = ₹90 ÷ 6 = ₹15. Cost of 10 pens = 10 × ₹15 = ₹150."
+  },
+  {
+    topic: "Ratio",
+    topicLabel: "Ratio & Unitary Method",
+    question: "Divide ₹60 in the ratio 1 : 2 between Aman and Kabir.",
+    correct: "₹20 and ₹40",
+    wrongs: ["₹30 and ₹30", "₹15 and ₹45", "₹10 and ₹50"],
+    explanation: "Total parts = 1 + 2 = 3. Each part = ₹60 ÷ 3 = ₹20. Shares are ₹20 and ₹40."
+  },
+  {
+    topic: "Ratio",
+    topicLabel: "Ratio & Unitary Method",
+    question: "Find x if 4 : 7 :: 16 : x",
+    correct: "28",
+    wrongs: ["21", "19", "64"],
+    explanation: "Product of extremes = Product of means → 4x = 7 × 16 = 112 → x = 28."
+  },
+
+  // --- Mensuration ---
+  {
+    topic: "Mensuration",
+    topicLabel: "Mensuration (Area & Perimeter)",
+    question: "What is the perimeter of a regular hexagon of side 7 cm?",
+    correct: "42 cm",
+    wrongs: ["35 cm", "49 cm", "28 cm"],
+    explanation: "A regular hexagon has 6 equal sides: 6 × 7 cm = 42 cm."
+  },
+  {
+    topic: "Mensuration",
+    topicLabel: "Mensuration (Area & Perimeter)",
+    question: "The area of a square is 64 sq. cm. Find its perimeter.",
+    correct: "32 cm",
+    wrongs: ["16 cm", "24 cm", "64 cm"],
+    explanation: "Side = √64 = 8 cm. Perimeter = 4 × 8 cm = 32 cm."
+  },
+  {
+    topic: "Mensuration",
+    topicLabel: "Mensuration (Area & Perimeter)",
+    question: "A rectangle has an area of 96 sq. m and length 12 m. What is its breadth?",
+    correct: "8 m",
+    wrongs: ["6 m", "10 m", "36 m"],
+    explanation: "Breadth = Area ÷ Length = 96 ÷ 12 = 8 m."
+  },
+  {
+    topic: "Mensuration",
+    topicLabel: "Mensuration (Area & Perimeter)",
+    question: "How much wire is needed to fence a square garden of side 15 m twice?",
+    correct: "120 m",
+    wrongs: ["60 m", "225 m", "450 m"],
+    explanation: "One round = 4 × 15 = 60 m. Two rounds = 2 × 60 = 120 m."
+  },
+  {
+    topic: "Mensuration",
+    topicLabel: "Mensuration (Area & Perimeter)",
+    question: "Find the perimeter of a triangle with sides 5 cm, 7 cm, and 9 cm.",
+    correct: "21 cm",
+    wrongs: ["35 cm", "16 cm", "63 cm"],
+    explanation: "Perimeter = sum of all sides = 5 + 7 + 9 = 21 cm."
+  },
+
+  // --- Basic Geometry ---
+  {
+    topic: "Geometry",
+    topicLabel: "Basic Geometry",
+    question: "An angle whose measure is greater than 90° and less than 180° is called an:",
+    correct: "Obtuse angle",
+    wrongs: ["Acute angle", "Reflex angle", "Right angle"],
+    explanation: "Angles between 90° and 180° are obtuse angles."
+  },
+  {
+    topic: "Geometry",
+    topicLabel: "Basic Geometry",
+    question: "How many lines can pass through two given distinct points?",
+    correct: "Only one",
+    wrongs: ["Two", "Infinite", "Zero"],
+    explanation: "A unique straight line passes through any two distinct points."
+  },
+  {
+    topic: "Geometry",
+    topicLabel: "Basic Geometry",
+    question: "What fraction of a clockwise revolution does the hour hand of a clock turn when it goes from 3 to 9?",
+    correct: "1/2",
+    wrongs: ["1/4", "3/4", "1/3"],
+    explanation: "From 3 to 9 is 6 hours out of 12 hours, which is 6/12 = 1/2 a revolution (180°)."
+  },
+  {
+    topic: "Geometry",
+    topicLabel: "Basic Geometry",
+    question: "A polygon with 8 sides is known as an:",
+    correct: "Octagon",
+    wrongs: ["Hexagon", "Heptagon", "Nonagon"],
+    explanation: "An 8-sided closed polygon is called an octagon."
+  },
+  {
+    topic: "Geometry",
+    topicLabel: "Basic Geometry",
+    question: "What is the diameter of a circle whose radius is 6.5 cm?",
+    correct: "13 cm",
+    wrongs: ["3.25 cm", "12.5 cm", "6.5 cm"],
+    explanation: "Diameter = 2 × Radius = 2 × 6.5 cm = 13 cm."
+  }
+];
+
+/**
+ * ============================================================================
+ * 3. UTILITY HELPERS (Fisher-Yates True Shuffle & Math Helpers)
+ * ============================================================================
+ */
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+// Fisher-Yates shuffle guarantees uniform randomization on every round & option set
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+const lcm = (a, b) => (a * b) / gcd(a, b);
+
+function buildUniqueOptions(correctVal, wrongCandidates) {
+  const correctStr = String(correctVal);
+  const uniqueWrongs = [];
+  for (const w of wrongCandidates) {
+    const wStr = String(w);
+    if (wStr !== correctStr && !uniqueWrongs.includes(wStr)) {
+      uniqueWrongs.push(wStr);
+    }
+    if (uniqueWrongs.length === 3) break;
+  }
+  let pad = 1;
+  while (uniqueWrongs.length < 3) {
+    const fallback = isNaN(Number(correctVal))
+      ? `${correctStr} (${pad})`
+      : String(Number(correctVal) + pad * 2);
+    if (fallback !== correctStr && !uniqueWrongs.includes(fallback)) {
+      uniqueWrongs.push(fallback);
+    }
+    pad++;
+  }
+  return shuffle([correctStr, ...uniqueWrongs]);
+}
+
+/**
+ * ============================================================================
+ * 4. PROCEDURAL GENERATORS (Creates Extra Fresh Numbers on Every Retry)
+ * ============================================================================
+ */
+const DynamicGenerators = [
+  {
+    topic: "Numbers",
+    generate() {
+      const a = randInt(14, 48);
+      const b = randInt(60, 88);
+      const c = 100 - b;
+      const ans = a * 100;
+      return {
+        topicLabel: "Knowing & Whole Numbers",
+        question: `Evaluate using distributive property: (${a} × ${b}) + (${a} × ${c})`,
+        correct: ans,
+        options: buildUniqueOptions(ans, [a * 10, a * (b - c), ans + a, a * 1000]),
+        explanation: `${a} × (${b} + ${c}) = ${a} × 100 = ${ans}.`
+      };
+    }
+  },
+  {
+    topic: "Factors",
+    generate() {
+      const factor = randInt(4, 15);
+      const m1 = randInt(2, 5);
+      let m2 = randInt(3, 7);
+      while (gcd(m1, m2) !== 1) m2++;
+      const a = factor * m1;
+      const b = factor * m2;
+      return {
+        topicLabel: "Playing with Numbers (HCF / LCM)",
+        question: `Find the Highest Common Factor (HCF) of ${a} and ${b}.`,
+        correct: factor,
+        options: buildUniqueOptions(factor, [factor * 2, factor + 2, a * b, Math.min(a, b)]),
+        explanation: `The greatest common divisor of ${a} and ${b} is ${factor}.`
+      };
+    }
+  },
+  {
+    topic: "Fractions",
+    generate() {
+      const den = pick([3, 4, 5, 6, 8]);
+      const num = randInt(2, den - 1);
+      const total = den * randInt(4, 12);
+      const ans = (num * total) / den;
+      return {
+        topicLabel: "Fractions & Decimals",
+        question: `Calculate ${num}/${den} of ${total}.`,
+        correct: ans,
+        options: buildUniqueOptions(ans, [total / den, ans + den, total - ans, num * total]),
+        explanation: `(${num}/${den}) × ${total} = ${num} × ${total / den} = ${ans}.`
+      };
+    }
+  },
+  {
+    topic: "Integers",
+    generate() {
+      const a = -randInt(6, 25);
+      const b = randInt(5, 20);
+      const c = -randInt(2, 12);
+      const ans = a + b - c;
+      return {
+        topicLabel: "Integers",
+        question: `Evaluate: (${a}) + ${b} − (${c})`,
+        correct: ans,
+        options: buildUniqueOptions(ans, [a + b + c, -ans, a - b - c, ans + 4]),
+        explanation: `(${a}) + ${b} + ${Math.abs(c)} = ${ans}.`
+      };
+    }
+  },
+  {
+    topic: "Algebra",
+    generate() {
+      const coeff = randInt(2, 7);
+      const x = randInt(3, 12);
+      const constant = randInt(4, 18);
+      const rhs = coeff * x + constant;
+      return {
+        topicLabel: "Basic Algebra",
+        question: `Solve for x: ${coeff}x + ${constant} = ${rhs}`,
+        correct: x,
+        options: buildUniqueOptions(x, [x + 1, x + 2, Math.max(1, x - 1), rhs - constant]),
+        explanation: `${coeff}x = ${rhs} − ${constant} = ${rhs - constant} → x = ${x}.`
+      };
+    }
+  },
+  {
+    topic: "Ratio",
+    generate() {
+      const qty1 = randInt(4, 9);
+      const unitCost = randInt(12, 35);
+      const total1 = qty1 * unitCost;
+      const qty2 = randInt(3, 12);
+      const ans = qty2 * unitCost;
+      return {
+        topicLabel: "Ratio & Unitary Method",
+        question: `If ${qty1} notebooks cost ₹${total1}, find the cost of ${qty2} notebooks.`,
+        correct: `₹${ans}`,
+        options: buildUniqueOptions(`₹${ans}`, [`₹${unitCost}`, `₹${ans + unitCost}`, `₹${total1 + qty2}`, `₹${Math.max(10, ans - unitCost)}`]),
+        explanation: `1 notebook = ₹${total1} ÷ ${qty1} = ₹${unitCost}. ${qty2} notebooks = ${qty2} × ₹${unitCost} = ₹${ans}.`
+      };
+    }
+  },
+  {
+    topic: "Mensuration",
+    generate() {
+      const l = randInt(8, 22);
+      const b = randInt(4, l - 1);
+      const area = l * b;
+      return {
+        topicLabel: "Mensuration (Area & Perimeter)",
+        question: `Find the area of a rectangle of length ${l} cm and breadth ${b} cm.`,
+        correct: `${area} sq. cm`,
+        options: buildUniqueOptions(`${area} sq. cm`, [`${2 * (l + b)} sq. cm`, `${l + b} sq. cm`, `${area + l} sq. cm`, `${area * 2} sq. cm`]),
+        explanation: `Area = length × breadth = ${l} × ${b} = ${area} sq. cm.`
+      };
+    }
+  },
+  {
+    topic: "Geometry",
+    generate() {
+      const radius = randInt(4, 19);
+      const diameter = radius * 2;
+      return {
+        topicLabel: "Basic Geometry",
+        question: `If the diameter of a circle is ${diameter} cm, what is its radius?`,
+        correct: `${radius} cm`,
+        options: buildUniqueOptions(`${radius} cm`, [`${diameter * 2} cm`, `${radius + 2} cm`, `${diameter - 1} cm`, `${Math.max(1, radius - 2)} cm`]),
+        explanation: `Radius = Diameter ÷ 2 = ${diameter} ÷ 2 = ${radius} cm.`
+      };
+    }
+  }
+];
+
+/**
+ * ============================================================================
+ * 5. QUIZ ENGINE (Always Shuffles Both Question Order & Answer Options)
+ * ============================================================================
+ */
+let roundNumber = 0;
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answeredCurrent = false;
+let roundHistory = [];
+let timerInterval = null;
+let timeLeft = 0;
+let lastRoundQuestions = new Set();
+
+function buildShuffledRound() {
+  const selectedTopic = document.getElementById("topicFilter").value;
+  const totalNeeded = QUIZ_CONFIG.questionsPerRound;
+  const mode = QUIZ_CONFIG.sourceMode;
+
+  // 1. Gather matching inbuilt questions & shuffle them
+  const matchingInbuilt = INBUILT_QUESTIONS_BANK.filter(
+    (q) => selectedTopic === "ALL" || q.topic === selectedTopic
+  );
+
+  // Prioritize questions NOT seen in the immediately preceding round
+  const freshInbuilt = shuffle(matchingInbuilt.filter((q) => !lastRoundQuestions.has(q.question)));
+  const repeatedInbuilt = shuffle(matchingInbuilt.filter((q) => lastRoundQuestions.has(q.question)));
+  const orderedInbuiltPool = [...freshInbuilt, ...repeatedInbuilt].map((item) => ({
+    topicLabel: item.topicLabel || item.topic,
+    question: item.question,
+    correct: item.correct,
+    options: buildUniqueOptions(item.correct, item.wrongs),
+    explanation: item.explanation || `The correct answer is ${item.correct}.`
+  }));
+
+  const roundSet = [];
+  const usedPrompts = new Set();
+
+  if (mode === "INBUILT_ONLY") {
+    for (const q of orderedInbuiltPool) {
+      if (roundSet.length >= totalNeeded) break;
+      roundSet.push(q);
+      usedPrompts.add(q.question);
+    }
+  } else if (mode === "HYBRID") {
+    // Take half (5) from shuffled inbuilt bank, and half (5) from dynamic generators
+    const inbuiltTarget = Math.min(Math.ceil(totalNeeded / 2), orderedInbuiltPool.length);
+    for (let i = 0; i < inbuiltTarget; i++) {
+      roundSet.push(orderedInbuiltPool[i]);
+      usedPrompts.add(orderedInbuiltPool[i].question);
+    }
+  }
+
+  // Fill remaining slots using dynamic generators (ensures 10 questions even if a single topic has 5 inbuilt items)
+  const matchingGens =
+    selectedTopic === "ALL"
+      ? DynamicGenerators
+      : DynamicGenerators.filter((g) => g.topic === selectedTopic);
+
+  let guard = 0;
+  while (roundSet.length < totalNeeded && matchingGens.length > 0 && guard < 250) {
+    guard++;
+    const gen = pick(matchingGens);
+    const dynQ = gen.generate();
+    if (!usedPrompts.has(dynQ.question)) {
+      usedPrompts.add(dynQ.question);
+      roundSet.push(dynQ);
+    }
+  }
+
+  // Final full shuffle of the 10 selected questions so order is completely randomized every time
+  const finalShuffled = shuffle(roundSet);
+  lastRoundQuestions = new Set(finalShuffled.map((q) => q.question));
+  return finalShuffled;
+}
+
+function startNewRound() {
+  clearInterval(timerInterval);
+  roundNumber++;
+  currentQuestions = buildShuffledRound();
+  currentIndex = 0;
+  score = 0;
+  roundHistory = [];
+
+  document.getElementById("roundCounterPill").textContent = `Round #${roundNumber}`;
+  document.getElementById("liveScorePill").textContent = `Score: 0 / ${QUIZ_CONFIG.questionsPerRound}`;
+  document.getElementById("quizCard").style.display = "block";
+  document.getElementById("resultsCard").classList.remove("show");
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  clearInterval(timerInterval);
+  answeredCurrent = false;
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById("questionNumberLabel").textContent =
+    `Question ${currentIndex + 1} of ${total} (${QUIZ_CONFIG.marksPerQuestion} Mark)`;
+  document.getElementById("topicBadge").textContent = q.topicLabel;
+  document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+  document.getElementById("questionText").textContent = q.question;
+
+  const expBox = document.getElementById("explanationBox");
+  expBox.classList.remove("show");
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentIndex === total - 1 ? "Finish Round & View Score →" : "Next Question →";
+
+  const grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  // Shuffle options again right at render time for guaranteed randomness
+  const shuffledOptions = shuffle(q.options);
+
+  shuffledOptions.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectAnswer(optText, btn);
+    grid.appendChild(btn);
+  });
+
+  startQuestionTimer();
+}
+
+function startQuestionTimer() {
+  const timerBadge = document.getElementById("timerBadge");
+  if (!QUIZ_CONFIG.secondsPerQuestion || QUIZ_CONFIG.secondsPerQuestion <= 0) {
+    timerBadge.style.display = "none";
+    return;
+  }
+
+  timeLeft = QUIZ_CONFIG.secondsPerQuestion;
+  timerBadge.style.display = "inline-block";
+  timerBadge.textContent = `⏱️ ${timeLeft}s`;
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timerBadge.textContent = `⏱️ ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function handleTimeout() {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  const q = currentQuestions[currentIndex];
+
+  const buttons = document.querySelectorAll(".option-btn");
+  buttons.forEach((btn) => {
+    btn.disabled = true;
+    const text = btn.querySelector("span:last-child").textContent;
+    if (text === String(q.correct)) {
+      btn.classList.add("correct");
+    }
+  });
+
+  roundHistory.push({
+    question: q.question,
+    userAnswer: "Time Expired (No Answer)",
+    correctAnswer: q.correct,
+    isCorrect: false,
+    explanation: q.explanation
+  });
+
+  showFeedback(false, `⏰ Time's up! Correct answer: ${q.correct}`, q.explanation);
+  document.getElementById("nextBtn").disabled = false;
+}
+
+function selectAnswer(chosenOption, clickedBtn) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  clearInterval(timerInterval);
+
+  const q = currentQuestions[currentIndex];
+  const isCorrect = String(chosenOption) === String(q.correct);
+
+  if (isCorrect) {
+    score += QUIZ_CONFIG.marksPerQuestion;
+    document.getElementById("liveScorePill").textContent =
+      `Score: ${score} / ${QUIZ_CONFIG.questionsPerRound}`;
+  }
+
+  const buttons = document.querySelectorAll(".option-btn");
+  buttons.forEach((btn) => {
+    btn.disabled = true;
+    const labelText = btn.querySelector("span:last-child").textContent;
+    if (labelText === String(q.correct)) {
+      btn.classList.add("correct");
+    } else if (btn === clickedBtn && !isCorrect) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  roundHistory.push({
+    question: q.question,
+    userAnswer: chosenOption,
+    correctAnswer: q.correct,
+    isCorrect,
+    explanation: q.explanation
+  });
+
+  showFeedback(
+    isCorrect,
+    isCorrect ? "✅ Correct! (+1 Mark)" : `❌ Incorrect. Correct answer: ${q.correct}`,
+    q.explanation
+  );
+
+  document.getElementById("nextBtn").disabled = false;
+}
+
+function showFeedback(isCorrect, heading, explanation) {
+  const expBox = document.getElementById("explanationBox");
+  const headingEl = document.getElementById("feedbackHeading");
+  const textEl = document.getElementById("explanationText");
+
+  expBox.style.borderLeftColor = isCorrect ? "var(--success)" : "var(--danger)";
+  headingEl.style.color = isCorrect ? "var(--success)" : "var(--danger)";
+  headingEl.textContent = heading;
+  textEl.textContent = explanation;
+  expBox.classList.add("show");
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+  document.getElementById("quizCard").style.display = "none";
+  const resultsCard = document.getElementById("resultsCard");
+  resultsCard.classList.add("show");
+
+  document.getElementById("finalScoreNum").textContent = score;
+
+  let remark = "Keep Practicing! You've Got This!";
+  if (score === 10) remark = "🏆 Perfect 10/10! Math Champion!";
+  else if (score >= 8) remark = "🌟 Excellent Work! Strong Mastery!";
+  else if (score >= 6) remark = "👍 Good Job! Solid Effort!";
+
+  document.getElementById("resultRemark").textContent = remark;
+  document.getElementById("resultSub").textContent =
+    `Round #${roundNumber} complete (${score} out of ${QUIZ_CONFIG.questionsPerRound} marks).`;
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = `<h3>Round #${roundNumber} Answer Review</h3>`;
+
+  roundHistory.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = `review-item ${item.isCorrect ? "is-correct" : "is-wrong"}`;
+    div.innerHTML = `
+      <div style="font-weight:700; margin-bottom:4px;">Q${idx + 1}. ${item.question}</div>
+      <div>Your Answer: <strong>${item.userAnswer}</strong> ${item.isCorrect ? "✅" : `❌ | Correct: <strong>${item.correctAnswer}</strong>`}</div>
+      <div style="color:var(--muted); font-size:0.84rem; margin-top:4px;">${item.explanation}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+/**
+ * ============================================================================
+ * 6. INLINE STUDIO CONTROLS
+ * ============================================================================
+ */
+function toggleStudio() {
+  document.getElementById("studioPanel").classList.toggle("show");
+  renderInbuiltQuestionList();
+}
+
+function updateSettings() {
+  QUIZ_CONFIG.sourceMode = document.getElementById("questionSourceSelect").value;
+  QUIZ_CONFIG.secondsPerQuestion = Number(document.getElementById("timerSelect").value);
+  startNewRound();
+}
+
+function addCustomQuestion() {
+  const topicSelect = document.getElementById("cqTopic");
+  const topic = topicSelect.value;
+  const topicLabel = topicSelect.options[topicSelect.selectedIndex].text;
+  const prompt = document.getElementById("cqPrompt").value.trim();
+  const correct = document.getElementById("cqCorrect").value.trim();
+  const w1 = document.getElementById("cqWrong1").value.trim();
+  const w2 = document.getElementById("cqWrong2").value.trim();
+  const w3 = document.getElementById("cqWrong3").value.trim();
+  const explanation = document.getElementById("cqExplanation").value.trim();
+
+  if (!prompt || !correct || !w1 || !w2 || !w3) {
+    alert("Please fill in the question prompt, correct answer, and all 3 wrong options.");
+    return;
+  }
+
+  INBUILT_QUESTIONS_BANK.unshift({
+    topic,
+    topicLabel,
+    question: prompt,
+    correct,
+    wrongs: [w1, w2, w3],
+    explanation: explanation || `Correct answer: ${correct}`
+  });
+
+  ["cqPrompt", "cqCorrect", "cqWrong1", "cqWrong2", "cqWrong3", "cqExplanation"].forEach(
+    (id) => (document.getElementById(id).value = "")
+  );
+
+  renderInbuiltQuestionList();
+  startNewRound();
+}
+
+function removeInbuiltQuestion(index) {
+  if (INBUILT_QUESTIONS_BANK.length <= 1) {
+    alert("Keep at least 1 question in the inbuilt bank.");
+    return;
+  }
+  INBUILT_QUESTIONS_BANK.splice(index, 1);
+  renderInbuiltQuestionList();
+  startNewRound();
+}
+
+function renderInbuiltQuestionList() {
+  const list = document.getElementById("customQList");
+  document.getElementById("bankCountLabel").textContent = INBUILT_QUESTIONS_BANK.length;
+
+  list.innerHTML = "";
+  INBUILT_QUESTIONS_BANK.forEach((q, idx) => {
+    const row = document.createElement("div");
+    row.className = "custom-q-item";
+    row.innerHTML = `
+      <span><strong>[${q.topic}]</strong> ${q.question} <em>(Ans: ${q.correct})</em></span>
+      <button class="btn-danger" style="padding:4px 9px; font-size:0.78rem;" onclick="removeInbuiltQuestion(${idx})">Delete</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// Start Round #1 immediately on page load
+startNewRound();
+</script>
+</body>
+</html>
